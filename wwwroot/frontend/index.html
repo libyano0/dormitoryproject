@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>DormHub</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#EEF2FF 0%,#F9FAFB 60%,#F0FDF4 100%);text-align:center;padding:40px 20px}
+    .landing-logo{width:72px;height:72px;background:var(--primary);border-radius:20px;
+      display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 20px;
+      box-shadow:0 8px 32px rgba(79,70,229,.3)}
+    .landing h1{font-size:2.4rem;margin-bottom:10px}
+    .landing p{color:var(--text-muted);font-size:1rem;max-width:400px;margin:0 auto 32px}
+    .landing-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  </style>
+</head>
+<body>
+<div class="landing">
+  <div class="landing-logo">🏠</div>
+  <h1>DormHub</h1>
+  <p>Modern dormitory management for students and administrators. Enterprise-grade features built in.</p>
+  <div class="landing-btns">
+    <a href="/Account/Login" class="btn btn-primary">Sign In</a>
+    <a href="/Account/Register" class="btn btn-secondary">Create Account</a>
+  </div>
+</div>
+<script src="app.js"></script>
+<script>
+  const u = (function(){ try{ return JSON.parse(sessionStorage.getItem('dms_user')); }catch{ return null; } })();
+  if (u) window.location.href = '/';
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-panel">
+    <div>
+        <div class="eyebrow">DormHub</div>
+        <h1 class="hero-title">A cleaner operating system for dormitory management.</h1>
+        <p class="hero-copy">
+            Manage students, rooms, buildings, and allocations through one fast interface with persistent theme preferences and polished motion.
+        </p>
+        <div class="hero-actions">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Sign In</a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-secondary">Create Account</a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="building-mark">
+            @for (var i = 0; i < 15; i++)
+            {
+                <span></span>
+            }
+        </div>
+    </div>
+</section>

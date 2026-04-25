@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Audit Logs — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="sys-audit">
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🛡</div>
+    <div><div class="sidebar-title">DormHub</div><div class="sidebar-subtitle">Enterprise</div></div>
+  </div>
+  <nav class="sidebar-nav"><!-- populated by buildEnterpriseSidebar() in app.js --></nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" style="background:var(--purple-light);color:var(--purple);" id="user-initials">AD</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name">Loading…</div>
+        <div class="user-role" id="user-role">Admin</div>
+      </div>
+      <button class="logout-btn" id="logout-btn">⏻</button>
+    </div>
+  </div>
+</aside>
+  <div class="main-content">
+    <header class="top-header">
+      <div class="header-left">
+        <button class="hamburger" id="hamburger">☰</button>
+        <div><div class="breadcrumb"><span>Enterprise</span> › Audit Logs</div><h2>Audit Logs</h2></div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-purple btn-sm" id="export-audit-btn">⬇ Export</button>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><div class="ent-page-label">⚡ Enterprise</div>
+          <h1>Audit Logs</h1>
+          <p>Complete immutable record of all system actions for compliance and investigation.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card"><div class="stat-icon indigo">📜</div>
+          <div class="stat-info"><div class="stat-label">Total Events</div><div class="stat-value" id="stat-total-logs">—</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow">⚠️</div>
+          <div class="stat-info"><div class="stat-label">Warnings</div><div class="stat-value" id="stat-warnings">—</div></div></div>
+        <div class="stat-card"><div class="stat-icon ent-stat-icon-rose">🛑</div>
+          <div class="stat-info"><div class="stat-label">Critical</div><div class="stat-value" id="stat-critical">0</div></div></div>
+        <div class="stat-card"><div class="stat-icon green">✅</div>
+          <div class="stat-info"><div class="stat-label">Info Events</div><div class="stat-value" id="stat-info-events">—</div></div></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="actions-bar" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:8px;flex:1;max-width:280px;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:7px 12px;background:var(--card);">
+          <span>🔍</span>
+          <input type="text" id="audit-search" placeholder="Search actor, action, detail…" style="border:none;background:transparent;width:100%;outline:none;font-size:0.88rem;">
+        </div>
+        <select id="audit-action-filter" class="filter-select">
+          <option value="all">All Actions</option>
+          <option value="CREATE">CREATE</option>
+          <option value="UPDATE">UPDATE</option>
+          <option value="DELETE">DELETE</option>
+          <option value="LOGIN">LOGIN</option>
+          <option value="PAY">PAY</option>
+          <option value="EXPORT">EXPORT</option>
+          <option value="BACKUP">BACKUP</option>
+        </select>
+        <select id="audit-severity-filter" class="filter-select">
+          <option value="all">All Severity</option>
+          <option value="info">Info</option>
+          <option value="warning">Warning</option>
+          <option value="error">Error</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Event Log</span>
+          <span class="badge badge-indigo" id="audit-count-badge">— events</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Actor</th><th>Action</th><th>Resource</th><th>Detail</th><th>IP</th><th>Date &amp; Time</th><th>Severity</th></tr></thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+        <div style="padding:14px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-secondary btn-sm" id="load-more-btn">Load More</button>
+        </div>
+      </div>
+
+      <!-- Timeline View -->
+      <div class="section" style="margin-top:24px;">
+        <div class="section-header"><h3 class="section-title">Recent Activity Timeline</h3></div>
+        <div class="card"><div class="card-body"><div class="timeline" id="audit-timeline"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

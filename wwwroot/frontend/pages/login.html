@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Login — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="login">
+<div class="auth-page">
+<div class="auth-card">
+  <div class="auth-logo"><div class="auth-logo-icon">🏠</div><span>DormHub</span></div>
+  <h1 class="auth-title">Welcome back</h1>
+  <p class="auth-subtitle">Sign in to your account to continue.</p>
+  <div style="display:flex;gap:8px;margin-bottom:18px;">
+    <button class="demo-btn btn btn-secondary btn-sm" data-role="student" style="flex:1;font-size:.78rem;">Demo: Student</button>
+    <button class="demo-btn btn btn-secondary btn-sm" data-role="admin" style="flex:1;font-size:.78rem;">Demo: Admin</button>
+  </div>
+  <div id="login-alert" class="alert" style="display:none;"></div>
+  <form id="login-form" novalidate>
+    <div class="form-group">
+      <label class="form-label">Login as</label>
+      <div class="role-toggle">
+        <button type="button" class="role-btn active" data-role="student"><span class="role-icon">🎓</span> Student</button>
+        <button type="button" class="role-btn" data-role="admin"><span class="role-icon">🛡</span> Admin</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="login-email">Email Address</label>
+      <div class="input-group"><span class="input-group-icon">✉</span>
+        <input type="email" id="login-email" class="form-control" placeholder="you@example.com" autocomplete="email"></div>
+      <div id="email-error" class="form-error" style="display:none;"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="login-password">Password</label>
+      <div class="input-group input-group-right"><span class="input-group-icon">🔒</span>
+        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+        <button type="button" class="input-group-action" data-target="#login-password">👁</button></div>
+      <div id="pass-error" class="form-error" style="display:none;"></div>
+    </div>
+    <button type="submit" id="login-btn" class="btn btn-primary btn-full" style="margin-top:4px;">Sign In</button>
+  </form>
+  <div class="auth-link">Don't have an account? <a href="register.html">Register here</a></div>
+</div>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

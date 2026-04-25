@@ -1,0 +1,79 @@
+@model IEnumerable<DormitoryManagement.Models.RoomAllocation>
+
+@{
+    ViewData["Title"] = "Allocations";
+    var allocations = Model.ToList();
+    var activeCount = allocations.Count(a => a.EndDate == null);
+}
+
+<section class="section" style="margin-top:0;">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Placement Flow</div>
+            <h3 class="section-title">Room Allocations</h3>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">Allocate Student</a>
+    </div>
+
+    <div class="stats-grid" style="margin-bottom:22px;">
+        <div class="stat-card">
+            <div class="stat-icon indigo">▦</div>
+            <div class="stat-info">
+                <div class="stat-label">Total Allocations</div>
+                <div class="stat-value">@allocations.Count</div>
+                <div class="stat-change">Historical records</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green">●</div>
+            <div class="stat-info">
+                <div class="stat-label">Active</div>
+                <div class="stat-value">@activeCount</div>
+                <div class="stat-change up">Currently assigned</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-card">
+        <div class="data-card-header">
+            <span class="card-title">Allocation Timeline</span>
+            <span class="status-pill status-active">Live</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Allocation ID</th>
+                        <th>Student</th>
+                        <th>Room</th>
+                        <th>Dormitory</th>
+                        <th>Start Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in allocations)
+                {
+                    var isActive = item.EndDate == null;
+                    <tr>
+                        <td>@item.AllocationID</td>
+                        <td>@(item.Student?.FirstName ?? "—")</td>
+                        <td>@(item.Room?.RoomNumber ?? "—")</td>
+                        <td>@(item.Room?.Dormitory?.DormitoryName ?? "—")</td>
+                        <td>@item.StartDate.ToString("MMM d, yyyy")</td>
+                        <td>
+                            <span class="status-pill @(isActive ? "status-active" : "status-muted")">
+                                @(isActive ? "Active" : item.EndDate!.Value.ToString("MMM d, yyyy"))
+                            </span>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!allocations.Any())
+        {
+            <div class="empty-state">No allocations have been created yet.</div>
+        }
+    </div>
+</section>

@@ -1,0 +1,14 @@
+.DS_Store
+
+bin/
+obj/
+
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+*.nupkg
+*.user
+*.suo

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Expenses & Income — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="sys-expenses">
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🛡</div>
+    <div><div class="sidebar-title">DormHub</div><div class="sidebar-subtitle">Enterprise</div></div>
+  </div>
+  <nav class="sidebar-nav"><!-- populated by buildEnterpriseSidebar() in app.js --></nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" style="background:var(--purple-light);color:var(--purple);" id="user-initials">AD</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name">Loading…</div>
+        <div class="user-role" id="user-role">Admin</div>
+      </div>
+      <button class="logout-btn" id="logout-btn">⏻</button>
+    </div>
+  </div>
+</aside>
+  <div class="main-content">
+    <header class="top-header">
+      <div class="header-left">
+        <button class="hamburger" id="hamburger">☰</button>
+        <div><div class="breadcrumb"><span>Enterprise</span> › Expenses</div><h2>Expenses &amp; Income</h2></div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-secondary btn-sm" id="add-income-btn">+ Add Income</button>
+        <button class="btn btn-purple btn-sm" id="add-expense-btn">+ Add Expense</button>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><div class="ent-page-label">⚡ Enterprise</div>
+          <h1>Expense &amp; Income Tracking</h1>
+          <p>Record operational expenses and income streams. Track net profit.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card"><div class="stat-icon green">📈</div>
+          <div class="stat-info"><div class="stat-label">Total Income</div><div class="stat-value" id="stat-income">—</div></div></div>
+        <div class="stat-card"><div class="stat-icon ent-stat-icon-rose">📉</div>
+          <div class="stat-info"><div class="stat-label">Total Expenses</div><div class="stat-value" id="stat-expenses">—</div></div></div>
+        <div class="stat-card"><div class="stat-icon ent-stat-icon-teal">💹</div>
+          <div class="stat-info"><div class="stat-label">Net Profit</div><div class="stat-value" id="stat-net">—</div></div></div>
+        <div class="stat-card"><div class="stat-icon yellow">⏳</div>
+          <div class="stat-info"><div class="stat-label">Pending Expenses</div><div class="stat-value" id="stat-pending">—</div></div></div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="expenses">Expenses</div>
+        <div class="tab" data-tab="income">Income</div>
+      </div>
+
+      <div id="tab-expenses">
+        <div class="card">
+          <div class="card-header"><span class="card-title">All Expenses</span>
+            <select id="exp-status-filter" class="filter-select" style="font-size:0.83rem;">
+              <option value="all">All Status</option>
+              <option value="approved">Approved</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Description</th><th>Category</th><th>Amount</th><th>Date</th><th>Status</th><th>Approved By</th><th>Actions</th></tr></thead>
+              <tbody id="expenses-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-income" class="hidden">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Income Records</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Source</th><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
+              <tbody id="income-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Expense Modal -->
+<div id="expense-modal" class="modal-overlay" style="display:none;">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header"><span class="modal-title">Add Expense</span>
+      <button class="modal-close" onclick="EntUtil.closeModal('#expense-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Description</label>
+        <input id="exp-desc" class="form-control" placeholder="e.g. Plumbing repair"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Category</label>
+          <select id="exp-cat" class="form-control">
+            <option>Maintenance</option><option>Utilities</option>
+            <option>Cleaning</option><option>Security</option><option>Admin &amp; Staff</option>
+          </select></div>
+        <div class="form-group"><label class="form-label">Amount ($)</label>
+          <input type="number" id="exp-amount" class="form-control" placeholder="500" min="0"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Date</label>
+        <input type="date" id="exp-date" class="form-control"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="EntUtil.closeModal('#expense-modal')">Cancel</button>
+      <button class="btn btn-purple" id="save-expense-btn">Submit Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Income Modal -->
+<div id="income-modal" class="modal-overlay" style="display:none;">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header"><span class="modal-title">Add Income</span>
+      <button class="modal-close" onclick="EntUtil.closeModal('#income-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Source</label>
+        <input id="inc-source" class="form-control" placeholder="e.g. Room Rent — May"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Type</label>
+          <select id="inc-type" class="form-control">
+            <option value="rent">Rent</option><option value="fee">Fee</option><option value="other">Other</option>
+          </select></div>
+        <div class="form-group"><label class="form-label">Amount ($)</label>
+          <input type="number" id="inc-amount" class="form-control" placeholder="3300" min="0"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Date</label>
+        <input type="date" id="inc-date" class="form-control"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="EntUtil.closeModal('#income-modal')">Cancel</button>
+      <button class="btn btn-success" id="save-income-btn">Add Income</button>
+    </div>
+  </div>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

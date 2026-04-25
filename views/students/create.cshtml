@@ -1,0 +1,47 @@
+@model DormitoryManagement.Models.Student
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<section class="form-panel">
+    <div class="form-panel-header">
+        <div>
+            <div class="eyebrow">New Resident</div>
+            <h3 class="section-title">Add Student</h3>
+        </div>
+        <a asp-action="Index" class="btn btn-secondary btn-sm">Back</a>
+    </div>
+    <div class="form-panel-body">
+        <form asp-action="Create" method="post">
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" placeholder="Student name" />
+                    <span asp-validation-for="FirstName" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="RegistrationNumber" class="form-label"></label>
+                    <input asp-for="RegistrationNumber" class="form-control" placeholder="Registration number" />
+                    <span asp-validation-for="RegistrationNumber" class="form-error"></span>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top:18px;">
+                <label asp-for="Registration" class="form-label"></label>
+                <input asp-for="Registration" class="form-control" placeholder="Registration details" />
+                <span asp-validation-for="Registration" class="form-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Student</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

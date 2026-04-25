@@ -1,0 +1,45 @@
+@model IEnumerable<DormitoryManagement.Models.Dormitory>
+
+@{
+    ViewData["Title"] = "Dormitories";
+}
+
+<section class="section" style="margin-top:0;">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Buildings</div>
+            <h3 class="section-title">Dormitories</h3>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">Add Dormitory</a>
+    </div>
+
+    <div class="data-card">
+        <div class="data-card-header">
+            <span class="card-title">@Model.Count() dormitories</span>
+            <span class="status-pill status-active">Managed</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dormitory ID</th>
+                        <th>Dormitory Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.DormitoryID</td>
+                        <td>@item.DormitoryName</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="empty-state">No dormitories have been added yet.</div>
+        }
+    </div>
+</section>

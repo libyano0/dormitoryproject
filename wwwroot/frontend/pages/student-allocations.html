@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>My Allocations — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="student-allocations"><div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🏠</div>
+    <div><div class="sidebar-title">DormHub</div><div class="sidebar-subtitle">Student Portal</div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main Menu</div>
+    <div class="nav-item" data-section="dashboard"><span class="nav-icon">⊞</span> Dashboard</div>
+    <div class="nav-item" data-section="rooms"><span class="nav-icon">🏠</span> Available Rooms</div>
+    <div class="nav-item" data-section="allocations"><span class="nav-icon">📋</span> My Allocations</div>
+    <div class="nav-item" data-section="payments"><span class="nav-icon">💳</span> Payments</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" id="user-initials">AL</div>
+      <div class="user-info"><div class="user-name" id="user-name">Loading…</div><div class="user-role" id="user-role">Student</div></div>
+      <button class="logout-btn" id="logout-btn">⏻</button>
+    </div>
+  </div>
+</aside><div class="main-content">
+<header class="top-header">
+  <div class="header-left">
+    <button class="hamburger" id="hamburger">☰</button>
+    <div><div class="breadcrumb"><span>Student</span> › Allocations</div><h2>My Allocations</h2></div>
+  </div>
+  <div class="header-right">
+    
+    <button onclick="Router.go('student-rooms.html')" class="btn btn-primary btn-sm">+ New Allocation</button>
+    <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+  </div>
+</header><div class="page-content">
+  <div class="page-header"><div><h1>My Allocations</h1><p>All your current and past room allocations.</p></div></div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Allocation History</span><span id="alloc-count" class="badge badge-indigo">0 records</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Room</th><th>Check-In</th><th>Check-Out</th><th>Status</th></tr></thead>
+      <tbody id="allocs-tbody"><tr><td colspan="4" style="text-align:center;padding:36px;color:var(--text-muted)">Loading…</td></tr></tbody>
+    </table></div>
+  </div>
+</div></div></div>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Payments — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="student-payments"><div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🏠</div>
+    <div><div class="sidebar-title">DormHub</div><div class="sidebar-subtitle">Student Portal</div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main Menu</div>
+    <div class="nav-item" data-section="dashboard"><span class="nav-icon">⊞</span> Dashboard</div>
+    <div class="nav-item" data-section="rooms"><span class="nav-icon">🏠</span> Available Rooms</div>
+    <div class="nav-item" data-section="allocations"><span class="nav-icon">📋</span> My Allocations</div>
+    <div class="nav-item" data-section="payments"><span class="nav-icon">💳</span> Payments</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" id="user-initials">AL</div>
+      <div class="user-info"><div class="user-name" id="user-name">Loading…</div><div class="user-role" id="user-role">Student</div></div>
+      <button class="logout-btn" id="logout-btn">⏻</button>
+    </div>
+  </div>
+</aside><div class="main-content">
+<header class="top-header">
+  <div class="header-left">
+    <button class="hamburger" id="hamburger">☰</button>
+    <div><div class="breadcrumb"><span>Student</span> › Payments</div><h2>Payments</h2></div>
+  </div>
+  <div class="header-right">
+    
+    
+    <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+  </div>
+</header><div class="page-content">
+  <div class="page-header"><div><h1>Payments</h1><p>Pay for your room allocation and view payment history.</p></div></div>
+  <div id="pay-form-section" class="hidden">
+    <div class="card" style="max-width:540px;margin-bottom:24px;">
+      <div class="card-header"><span class="card-title">💳 Make a Payment</span><span class="badge badge-yellow">Pending</span></div>
+      <div class="card-body">
+        <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:16px;">Complete your payment to confirm your room.</p>
+        <div class="payment-summary">
+          <div class="payment-row"><span>Room</span><span id="pay-room">—</span></div>
+          <div class="payment-row"><span>Check-In</span><span id="pay-checkin">—</span></div>
+          <div class="payment-row"><span>Check-Out</span><span id="pay-checkout">—</span></div>
+          <div class="payment-row"><span>Monthly Rate</span><span id="pay-monthly">—</span></div>
+          <div class="payment-row"><span>Total Due</span><span id="pay-total" style="color:var(--primary);font-weight:700;">—</span></div>
+        </div>
+        <div class="form-group"><label class="form-label">Payment Method</label>
+          <select id="pay-method" class="form-control">
+            <option value="">Select method…</option>
+            <option value="Credit Card">💳 Credit Card</option>
+            <option value="Debit Card">🏦 Debit Card</option>
+            <option value="Bank Transfer">🔄 Bank Transfer</option>
+            <option value="Cash">💵 Cash</option>
+          </select></div>
+        <button id="pay-now-btn" class="btn btn-success btn-full">Pay Now</button>
+      </div>
+    </div>
+  </div>
+  <div id="no-pending" class="hidden" style="margin-bottom:24px;">
+    <div class="alert alert-success">✓ No pending payments. All allocations are paid.</div>
+  </div>
+  <div id="pay-success" class="hidden" style="max-width:540px;margin-bottom:24px;">
+    <div class="card"><div class="card-body"><div class="success-state">
+      <div class="success-icon">✓</div><h3>Payment Successful!</h3>
+      <p>Amount paid: <strong id="success-amount">—</strong> via <strong id="success-method">—</strong></p>
+      <button onclick="Router.go('student-dashboard.html')" class="btn btn-primary" style="margin-top:20px;">Back to Dashboard</button>
+    </div></div></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><h3 class="section-title">Payment History</h3></div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>Allocation #</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th></tr></thead>
+      <tbody id="pay-history-tbody"><tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-muted)">Loading…</td></tr></tbody>
+    </table></div></div>
+  </div>
+</div></div></div>
+<script src="../app.js"></script>
+</body>
+</html>

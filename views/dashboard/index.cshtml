@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var studentCount = Convert.ToInt32(ViewBag.StudentCount ?? 0);
+    var roomCount = Convert.ToInt32(ViewBag.RoomCount ?? 0);
+    var allocationCount = Convert.ToInt32(ViewBag.AllocationCount ?? 0);
+    var openRooms = Math.Max(roomCount - allocationCount, 0);
+    var occupancyRate = roomCount == 0 ? 0 : Math.Min(100, (int)Math.Round((double)allocationCount / roomCount * 100));
+}
+
+<section class="hero-panel hero-panel-xl">
+    <div>
+        <div class="eyebrow">Live Residence Command Center</div>
+        <h1 class="hero-title">Manage every room, resident, and allocation from one polished workspace.</h1>
+        <p class="hero-copy">
+            DormHub now uses a fast glass interface, live page filtering, persistent light/dark mode, and smoother motion tuned for daily operational use.
+        </p>
+        <div class="hero-actions">
+            <a asp-controller="Students" asp-action="Create" class="btn btn-primary">Add Student</a>
+            <a asp-controller="RoomAllocations" asp-action="Create" class="btn btn-secondary">Allocate Room</a>
+        </div>
+    </div>
+    <div class="campus-orbit" aria-label="Dormitory digital twin">
+        <div class="orbit-ring orbit-ring-one"></div>
+        <div class="orbit-ring orbit-ring-two"></div>
+        <div class="orbit-core">
+            <span>@occupancyRate%</span>
+            <small>Occupancy</small>
+        </div>
+        <div class="campus-towers" aria-hidden="true">
+            @for (var i = 0; i < 18; i++)
+            {
+                <span style="--i:@i"></span>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon indigo">◎</div>
+        <div class="stat-info">
+            <div class="stat-label">Students</div>
+            <div class="stat-value">@studentCount</div>
+            <div class="stat-change">Registered profiles</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">□</div>
+        <div class="stat-info">
+            <div class="stat-label">Rooms</div>
+            <div class="stat-value">@roomCount</div>
+            <div class="stat-change">Total inventory</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon yellow">▦</div>
+        <div class="stat-info">
+            <div class="stat-label">Allocations</div>
+            <div class="stat-value">@allocationCount</div>
+            <div class="stat-change up">Active workflow</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red">●</div>
+        <div class="stat-info">
+            <div class="stat-label">Open Capacity</div>
+            <div class="stat-value">@openRooms</div>
+            <div class="stat-change">Estimated rooms</div>
+        </div>
+    </div>
+</section>
+
+<section class="insight-grid">
+    <div class="insight-card">
+        <div class="insight-kicker">Capacity Signal</div>
+        <h3>@openRooms rooms estimated open</h3>
+        <p>Use the allocations workflow to keep availability synchronized with active placements.</p>
+        <div class="meter"><span style="width:@occupancyRate%"></span></div>
+    </div>
+    <div class="insight-card">
+        <div class="insight-kicker">Experience Layer</div>
+        <h3>Command palette ready</h3>
+        <p>Press Cmd/Ctrl + K anywhere to jump across workspace actions without leaving the keyboard.</p>
+    </div>
+    <div class="insight-card">
+        <div class="insight-kicker">Motion System</div>
+        <h3>Adaptive ambient canvas</h3>
+        <p>Background motion pauses for reduced-motion preferences and throttles to preserve battery.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <h3 class="section-title">Quick Actions</h3>
+    </div>
+    <div class="action-panel">
+        <div class="data-card-body">
+            <div class="hero-actions" style="margin-top:0;">
+                <a asp-controller="Dormitories" asp-action="Create" class="btn btn-secondary">Create Dormitory</a>
+                <a asp-controller="Rooms" asp-action="Create" class="btn btn-secondary">Create Room</a>
+                <a asp-controller="Students" asp-action="Index" class="btn btn-secondary">Review Students</a>
+                <a asp-controller="RoomAllocations" asp-action="Index" class="btn btn-secondary">Review Allocations</a>
+            </div>
+        </div>
+    </div>
+</section>

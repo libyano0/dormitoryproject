@@ -1,0 +1,49 @@
+@model IEnumerable<DormitoryManagement.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<section class="section" style="margin-top:0;">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Resident Directory</div>
+            <h3 class="section-title">Students</h3>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">Add Student</a>
+    </div>
+
+    <div class="data-card">
+        <div class="data-card-header">
+            <span class="card-title">@Model.Count() registered students</span>
+            <span class="status-pill status-active">Live</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>First Name</th>
+                        <th>Registration</th>
+                        <th>Registration Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var student in Model)
+                {
+                    <tr>
+                        <td>@student.StudentID</td>
+                        <td>@student.FirstName</td>
+                        <td>@(student.Registration ?? "—")</td>
+                        <td>@(student.RegistrationNumber ?? "—")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <div class="empty-state">No students have been added yet.</div>
+        }
+    </div>
+</section>

@@ -1,0 +1,23 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="form-panel">
+    <div class="form-panel-body">
+        <div class="eyebrow">System Notice</div>
+        <h1 class="hero-title" style="font-size:2.2rem;">Something went wrong</h1>
+        <p class="hero-copy">The request could not be completed. Try again or return to the dashboard.</p>
+
+        @if (Model.ShowRequestId)
+        {
+            <p style="margin-top:18px;color:var(--text-muted);">
+                Request ID: <code>@Model.RequestId</code>
+            </p>
+        }
+
+        <div class="form-actions">
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
+</section>

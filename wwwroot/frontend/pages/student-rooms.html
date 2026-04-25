@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Available Rooms — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="student-rooms"><div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🏠</div>
+    <div><div class="sidebar-title">DormHub</div><div class="sidebar-subtitle">Student Portal</div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main Menu</div>
+    <div class="nav-item" data-section="dashboard"><span class="nav-icon">⊞</span> Dashboard</div>
+    <div class="nav-item" data-section="rooms"><span class="nav-icon">🏠</span> Available Rooms</div>
+    <div class="nav-item" data-section="allocations"><span class="nav-icon">📋</span> My Allocations</div>
+    <div class="nav-item" data-section="payments"><span class="nav-icon">💳</span> Payments</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" id="user-initials">AL</div>
+      <div class="user-info"><div class="user-name" id="user-name">Loading…</div><div class="user-role" id="user-role">Student</div></div>
+      <button class="logout-btn" id="logout-btn">⏻</button>
+    </div>
+  </div>
+</aside><div class="main-content">
+<header class="top-header">
+  <div class="header-left">
+    <button class="hamburger" id="hamburger">☰</button>
+    <div><div class="breadcrumb"><span>Student</span> › Rooms</div><h2>Available Rooms</h2></div>
+  </div>
+  <div class="header-right">
+    
+    
+    <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+  </div>
+</header><div class="page-content">
+  <div class="page-header"><div><h1>Browse Rooms</h1><p>Select a room to create an allocation request.</p></div></div>
+  <div class="filter-bar">
+    <span style="font-size:.84rem;font-weight:600;color:var(--text-muted);align-self:center;">Type:</span>
+    <button class="filter-chip active" data-type="all">All Types</button>
+    <button class="filter-chip" data-type="single">Single</button>
+    <button class="filter-chip" data-type="double">Double</button>
+    <button class="filter-chip" data-type="suite">Suite</button>
+    <span style="font-size:.84rem;font-weight:600;color:var(--text-muted);align-self:center;margin-left:8px;">Status:</span>
+    <button class="filter-chip active" data-status="all">All</button>
+    <button class="filter-chip" data-status="available">Available</button>
+  </div>
+  <div id="rooms-container" class="rooms-grid"></div>
+</div></div></div>
+
+<div id="allocation-modal" class="modal-overlay" style="display:none;">
+<div class="modal">
+  <div class="modal-header"><span class="modal-title">Create Room Allocation</span>
+    <button class="modal-close" id="close-allocation-modal">✕</button></div>
+  <div class="modal-body">
+    <div class="payment-summary">
+      <div class="payment-row"><span>Room Number</span><span id="modal-room-number">—</span></div>
+      <div class="payment-row"><span>Type</span><span id="modal-room-type">—</span></div>
+      <div class="payment-row"><span>Price</span><span id="modal-room-price">—</span></div>
+    </div>
+    <input type="hidden" id="modal-room-id">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Check-In Date</label><input type="date" id="alloc-checkin" class="form-control"></div>
+      <div class="form-group"><label class="form-label">Check-Out Date</label><input type="date" id="alloc-checkout" class="form-control"></div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" onclick="closeModal('#allocation-modal')">Cancel</button>
+    <button class="btn btn-primary" id="confirm-allocation-btn">Confirm Allocation</button>
+  </div>
+</div></div>
+<script src="../app.js"></script>
+</body>
+</html>

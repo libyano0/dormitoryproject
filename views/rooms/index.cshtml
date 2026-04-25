@@ -1,0 +1,72 @@
+@model IEnumerable<DormitoryManagement.Models.Room>
+
+@{
+    ViewData["Title"] = "Rooms";
+    var rooms = Model.ToList();
+    var availableCount = rooms.Count(r => string.Equals(r.Status, "Available", StringComparison.OrdinalIgnoreCase));
+}
+
+<section class="section" style="margin-top:0;">
+    <div class="section-header">
+        <div>
+            <div class="eyebrow">Room Inventory</div>
+            <h3 class="section-title">Rooms</h3>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">Add Room</a>
+    </div>
+
+    <div class="stats-grid" style="margin-bottom:22px;">
+        <div class="stat-card">
+            <div class="stat-icon indigo">□</div>
+            <div class="stat-info">
+                <div class="stat-label">Total Rooms</div>
+                <div class="stat-value">@rooms.Count</div>
+                <div class="stat-change">Tracked inventory</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green">●</div>
+            <div class="stat-info">
+                <div class="stat-label">Available</div>
+                <div class="stat-value">@availableCount</div>
+                <div class="stat-change up">Ready to allocate</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-card">
+        <div class="data-card-header">
+            <span class="card-title">Room List</span>
+            <span class="status-pill status-active">Synced</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Room ID</th>
+                        <th>Room Number</th>
+                        <th>Status</th>
+                        <th>Dormitory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var room in rooms)
+                {
+                    var status = room.Status ?? "Unknown";
+                    var statusClass = string.Equals(status, "Available", StringComparison.OrdinalIgnoreCase) ? "status-available" : "status-occupied";
+                    <tr>
+                        <td>@room.RoomID</td>
+                        <td>@room.RoomNumber</td>
+                        <td><span class="status-pill @statusClass">@status</span></td>
+                        <td>@(room.Dormitory?.DormitoryName ?? "—")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!rooms.Any())
+        {
+            <div class="empty-state">No rooms have been added yet.</div>
+        }
+    </div>
+</section>

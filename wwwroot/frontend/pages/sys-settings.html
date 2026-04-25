@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>System Settings — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="sys-settings">
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🛡</div>
+    <div><div class="sidebar-title">DormHub</div><div class="sidebar-subtitle">Enterprise</div></div>
+  </div>
+  <nav class="sidebar-nav"><!-- populated by buildEnterpriseSidebar() in app.js --></nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" style="background:var(--purple-light);color:var(--purple);" id="user-initials">AD</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name">Loading…</div>
+        <div class="user-role" id="user-role">Admin</div>
+      </div>
+      <button class="logout-btn" id="logout-btn">⏻</button>
+    </div>
+  </div>
+</aside>
+  <div class="main-content">
+    <header class="top-header">
+      <div class="header-left">
+        <button class="hamburger" id="hamburger">☰</button>
+        <div><div class="breadcrumb"><span>Enterprise</span> › Settings</div><h2>System Settings</h2></div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-purple btn-sm" id="save-all-settings-btn">Save All Settings</button>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><div class="ent-page-label">⚡ Enterprise</div>
+          <h1>System Settings</h1>
+          <p>Configure global application settings, email, storage and notifications.</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+        <!-- General -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">⚙️ General Settings</span></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Site Name</label>
+              <input id="set-name" class="form-control"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Timezone</label>
+                <select id="set-tz" class="form-control">
+                  <option value="UTC+0">UTC+0</option><option value="UTC+3">UTC+3</option>
+                  <option value="UTC-5">UTC-5 (EST)</option><option value="UTC-8">UTC-8 (PST)</option>
+                </select></div>
+              <div class="form-group"><label class="form-label">Currency</label>
+                <select id="set-currency" class="form-control">
+                  <option value="USD">USD ($)</option><option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option><option value="TRY">TRY (₺)</option>
+                </select></div>
+            </div>
+            <div class="form-group"><label class="form-label">Date Format</label>
+              <select id="set-date-fmt" class="form-control">
+                <option value="MMM DD, YYYY">MMM DD, YYYY</option>
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD (ISO)</option>
+              </select></div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-label">Maintenance Mode</div>
+                <div class="setting-desc">Blocks all non-admin logins.</div></div>
+              <div class="setting-control"><button class="toggle-switch" id="set-maintenance"></button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">✉️ Email Settings</span></div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">From Name</label>
+                <input id="set-from-name" class="form-control"></div>
+              <div class="form-group"><label class="form-label">From Email</label>
+                <input id="set-from-email" class="form-control" type="email"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">SMTP Host</label>
+                <input id="set-smtp-host" class="form-control"></div>
+              <div class="form-group"><label class="form-label">SMTP Port</label>
+                <input id="set-smtp-port" class="form-control" type="number"></div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><div class="setting-label">Send Welcome Email</div></div>
+              <div class="setting-control"><button class="toggle-switch" id="set-welcome"></button></div>
+            </div>
+            <div class="setting-row" style="border-bottom:none;">
+              <div class="setting-info"><div class="setting-label">Send Payment Receipts</div></div>
+              <div class="setting-control"><button class="toggle-switch" id="set-receipts"></button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Storage -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">☁️ Storage Settings</span></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Storage Provider</label>
+              <select id="set-storage" class="form-control">
+                <option value="AWS S3">AWS S3</option>
+                <option value="Google Cloud">Google Cloud Storage</option>
+                <option value="Local">Local Disk</option>
+              </select></div>
+            <div class="form-group"><label class="form-label">Max File Size (MB)</label>
+              <input type="number" id="set-max-size" class="form-control" min="1" max="100"></div>
+            <div class="form-group"><label class="form-label">Allowed File Types</label>
+              <input id="set-allowed-types" class="form-control" placeholder="pdf, docx, jpg, png, xlsx"></div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="card" style="border:1px solid var(--error-light);">
+          <div class="card-header" style="background:var(--error-light);border-bottom-color:rgba(239,68,68,0.2);">
+            <span class="card-title" style="color:var(--error);">⚠️ Danger Zone</span>
+          </div>
+          <div class="card-body">
+            <div class="policy-list">
+              <div class="setting-row">
+                <div class="setting-info"><div class="setting-label">Clear All Cache</div>
+                  <div class="setting-desc">Forces reload of all cached assets and data.</div></div>
+                <button class="btn btn-secondary btn-sm" onclick="EntUtil.showToast('Cache cleared.','success');">Clear</button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info"><div class="setting-label">Reset Notification Templates</div>
+                  <div class="setting-desc">Revert all templates to defaults.</div></div>
+                <button class="btn btn-secondary btn-sm" onclick="EntUtil.showToast('Templates reset.','default');">Reset</button>
+              </div>
+              <div class="setting-row" style="border-bottom:none;">
+                <div class="setting-info"><div class="setting-label" style="color:var(--error);">Wipe Test Data</div>
+                  <div class="setting-desc">Removes all demo/test records permanently.</div></div>
+                <button class="btn btn-danger btn-sm" id="wipe-btn">Wipe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

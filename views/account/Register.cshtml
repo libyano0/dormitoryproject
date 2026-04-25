@@ -1,0 +1,134 @@
+@model DormitoryManagement.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account - DormHub</title>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem("site-theme");
+                var preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
+            } catch {
+                document.documentElement.setAttribute("data-theme", "light");
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="~/frontend/app.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-page="register">
+    <button type="button" class="theme-toggle" id="auth-theme-toggle" aria-label="Switch color theme">◐</button>
+
+    <main class="auth-page auth-page-premium">
+        <section class="auth-showcase">
+            <div class="eyebrow">New Access</div>
+            <h1>Start with a polished, role-aware workspace.</h1>
+            <p>The first registered user becomes Admin. Future users are staff by default for safer operations.</p>
+            <div class="mini-campus" aria-hidden="true">
+                @for (var i = 0; i < 24; i++)
+                {
+                    <span style="--i:@i"></span>
+                }
+            </div>
+            <div class="showcase-metrics">
+                <div><strong>Admin</strong><span>First user</span></div>
+                <div><strong>Staff</strong><span>Next users</span></div>
+                <div><strong>Secure</strong><span>Identity</span></div>
+            </div>
+        </section>
+
+        <section class="auth-card">
+            <div class="auth-logo">
+                <div class="auth-logo-icon">⌂</div>
+                <span>DormHub</span>
+            </div>
+
+            <h1 class="auth-title">Create account</h1>
+            <p class="auth-subtitle">Set up access to the dormitory management portal.</p>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All" class="alert alert-error"></div>
+            }
+
+            <form asp-action="Register" method="post" novalidate>
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-icon">＠</span>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                    </div>
+                    <span asp-validation-for="Email" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Username" class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-icon">ID</span>
+                        <input asp-for="Username" class="form-control" autocomplete="username" placeholder="Choose a username" />
+                    </div>
+                    <span asp-validation-for="Username" class="form-error"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-icon">●</span>
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="Min. 6 chars" />
+                        </div>
+                        <span asp-validation-for="Password" class="form-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm</label>
+                        <div class="input-group">
+                            <span class="input-group-icon">●</span>
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" placeholder="Repeat password" />
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="form-error"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" style="margin-top:18px;">Create Account</button>
+            </form>
+
+            <div class="auth-link">
+                Already have an account? <a asp-action="Login">Sign in</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var themeToggle = document.getElementById("auth-theme-toggle");
+
+            function setTheme(theme) {
+                var nextTheme = theme === "dark" ? "dark" : "light";
+                root.setAttribute("data-theme", nextTheme);
+                localStorage.setItem("site-theme", nextTheme);
+                themeToggle.textContent = nextTheme === "dark" ? "☀" : "◐";
+            }
+
+            themeToggle.addEventListener("click", function () {
+                setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+            });
+
+            setTheme(root.getAttribute("data-theme") || "light");
+        })();
+    </script>
+</body>
+</html>

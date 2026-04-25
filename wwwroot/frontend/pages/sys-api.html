@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>API Integrations — DormHub</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="sys-api">
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="dashboard-layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">🛡</div>
+    <div><div class="sidebar-title">DormHub</div><div class="sidebar-subtitle">Enterprise</div></div>
+  </div>
+  <nav class="sidebar-nav"><!-- populated by buildEnterpriseSidebar() in app.js --></nav>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" style="background:var(--purple-light);color:var(--purple);" id="user-initials">AD</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name">Loading…</div>
+        <div class="user-role" id="user-role">Admin</div>
+      </div>
+      <button class="logout-btn" id="logout-btn">⏻</button>
+    </div>
+  </div>
+</aside>
+  <div class="main-content">
+    <header class="top-header">
+      <div class="header-left">
+        <button class="hamburger" id="hamburger">☰</button>
+        <div><div class="breadcrumb"><span>Enterprise</span> › API</div><h2>API Integrations</h2></div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-purple btn-sm" id="add-integration-btn">+ Add Integration</button>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div><div class="ent-page-label">⚡ Enterprise</div>
+          <h1>API Integration Layer</h1>
+          <p>Manage third-party service connections, API keys, and webhook endpoints.</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="integrations">Integrations</div>
+        <div class="tab" data-tab="webhooks">Webhooks</div>
+        <div class="tab" data-tab="api-keys">API Keys</div>
+        <div class="tab" data-tab="docs">API Docs</div>
+      </div>
+
+      <!-- Integrations Tab -->
+      <div id="tab-integrations">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;" id="integrations-grid"></div>
+      </div>
+
+      <!-- Webhooks Tab -->
+      <div id="tab-webhooks" class="hidden">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Registered Webhooks</span>
+            <button class="btn btn-purple btn-sm" id="add-webhook-btn">+ Add Webhook</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Event</th><th>Endpoint URL</th><th>Status</th><th>Deliveries</th><th>Actions</th></tr></thead>
+              <tbody id="webhooks-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Keys Tab -->
+      <div id="tab-api-keys" class="hidden">
+        <div class="card">
+          <div class="card-header"><span class="card-title">DormHub API Keys</span>
+            <button class="btn btn-purple btn-sm" id="gen-key-btn">Generate New Key</button></div>
+          <div class="card-body">
+            <div class="alert alert-warning" style="margin-bottom:16px;">⚠️ Treat API keys like passwords. Never expose them in client-side code.</div>
+            <div class="form-group"><label class="form-label">Production Key</label>
+              <div class="api-key-box">
+                <span class="api-key-value"><span class="api-key-mask">dh_live_••••••••••••••••••••••••••••••••</span></span>
+                <button class="btn btn-secondary btn-sm" onclick="EntUtil.showToast('Copied to clipboard! (simulated)','success')">Copy</button>
+                <button class="btn btn-danger btn-sm" onclick="EntUtil.showToast('Key rotated! (simulated)','default')">Rotate</button>
+              </div></div>
+            <div class="form-group"><label class="form-label">Test / Sandbox Key</label>
+              <div class="api-key-box">
+                <span class="api-key-value"><span class="api-key-mask">dh_test_••••••••••••••••••••••••••••••••</span></span>
+                <button class="btn btn-secondary btn-sm" onclick="EntUtil.showToast('Copied! (simulated)','success')">Copy</button>
+              </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Docs Tab -->
+      <div id="tab-docs" class="hidden">
+        <div class="card">
+          <div class="card-header"><span class="card-title">REST API Reference</span>
+            <span class="badge badge-green">v1.0</span></div>
+          <div class="card-body">
+            <div class="alert alert-success" style="margin-bottom:16px;">Base URL: <code style="font-family:monospace;">https://api.dormhub.com/v1</code></div>
+            <div id="api-docs-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Integration Modal -->
+<div id="integration-modal" class="modal-overlay" style="display:none;">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header"><span class="modal-title">Add Integration</span>
+      <button class="modal-close" onclick="EntUtil.closeModal('#integration-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Integration Name</label>
+        <input id="int-name" class="form-control" placeholder="e.g. Slack Notifications"></div>
+      <div class="form-group"><label class="form-label">Provider</label>
+        <input id="int-provider" class="form-control" placeholder="e.g. Slack"></div>
+      <div class="form-group"><label class="form-label">API Endpoint URL</label>
+        <input id="int-endpoint" class="form-control" placeholder="https://api.example.com"></div>
+      <div class="form-group"><label class="form-label">API Key / Secret</label>
+        <input type="password" id="int-key" class="form-control" placeholder="sk_live_…"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="EntUtil.closeModal('#integration-modal')">Cancel</button>
+      <button class="btn btn-purple" id="save-integration-btn">Save & Test</button>
+    </div>
+  </div>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
